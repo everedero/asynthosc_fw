@@ -146,6 +146,10 @@
 	d3ppre = <2>;
 };
 
+&pwr {
+	power-supply = "ldo";
+};
+
 &usart2 {
 	pinctrl-0 = <&usart2_tx_pd5 &usart2_rx_pd6>;
 	pinctrl-names = "default";
@@ -177,18 +181,26 @@ zephyr_udc0: &usbotg_fs {
 	//pinctrl-0 = <&tim1_ch3_pe13 &tim1_ch4_pe14>;
 };
 
-&adc1 {
-	//CV0: chan 16, CV1: chan 15, CV2: chan 19, CV3: chan 3, testpoint "A9": chan 10
-	pinctrl-0 = <&adc1_inp16_pa0 &adc1_inp15_pa3 &adc1_inp19_pa5 &adc1_inp3_pa6 &adc1_inp10_pc0>;
-	pinctrl-names = "default";
+&adc12_common {
 	st,adc-clock-source = "SYNC";
 	st,adc-prescaler = <4>;
 	status = "okay";
 };
 
-&adc3 {
+&adc3_common {
 	st,adc-clock-source = "SYNC";
 	st,adc-prescaler = <4>;
+	status = "okay";
+};
+
+&adc1 {
+	//CV0: chan 16, CV1: chan 15, CV2: chan 19, CV3: chan 3, testpoint "A9": chan 10
+	pinctrl-0 = <&adc1_inp16_pa0 &adc1_inp15_pa3 &adc1_inp19_pa5 &adc1_inp3_pa6 &adc1_inp10_pc0>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&adc3 {
 	status = "okay";
 };
 
@@ -215,7 +227,9 @@ zephyr_udc0: &usbotg_fs {
 			 &eth_crs_dv_pa7
 			 &eth_tx_en_pb11
 			 &eth_txd0_pb12
-			 &eth_txd1_pb13>;
+			 &eth_txd1_pb13
+			 &eth_mdio_pa2
+			 &eth_mdc_pc1>;
 	pinctrl-names = "default";
 	local-mac-address = [00 00 00 77 77 77];
 	phy-handle = <&ethernetphy>;
@@ -223,8 +237,6 @@ zephyr_udc0: &usbotg_fs {
 
 &mdio { //mdio is a child of &mac
 	status = "okay";
-	pinctrl-0 = <&eth_mdio_pa2 &eth_mdc_pc1>;
-	pinctrl-names = "default";
 
 	ethernetphy: ethernet-phy@0 {
 		compatible = "ethernet-phy";

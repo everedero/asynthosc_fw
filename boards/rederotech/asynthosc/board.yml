@@ -1,5 +1,6 @@
 board:
   name: asynthosc
+  full_name: Asynthosc board
   vendor: rederotech
   socs:
     - name: stm32h743xx
