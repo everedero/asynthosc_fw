@@ -1,0 +1,12 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * For zephyr/samples/drivers/midi/receive: MIDI IN is UART4 (PD0),
+ * pins and 31250 baud come from the board DTS.
+ */
+&uart4 {
+	midi0: midi {
+		compatible = "zephyr,midi-uart";
+		status = "okay";
+	};
+};

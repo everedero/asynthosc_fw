@@ -1,0 +1,18 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Console and logs on the native USB port instead of USART2. Use together
+ * with asynthosc.overlay and "-S cdc-acm-console". From the workspace root:
+ *
+ * D=$PWD/asynthosc_fw/samples/midi_receive
+ * west build -p -b asynthosc -S cdc-acm-console \
+ *   zephyr/samples/drivers/midi/receive -- \
+ *   "-DDTC_OVERLAY_FILE=$D/asynthosc.overlay;$D/usb_console.overlay" \
+ *   -DCONFIG_LOG_BUFFER_SIZE=16384
+ */
+&zephyr_udc0 {
+	snippet_cdc_acm_console_uart: snippet_cdc_acm_console_uart {
+		/* Wait for the host when the TX buffer is full, don't discard bytes */
+		hw-flow-control;
+	};
+};

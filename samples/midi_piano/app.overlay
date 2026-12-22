@@ -1,0 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Logs go to the native USB port. From the workspace root:
+ * west build -p -b asynthosc -S cdc-acm-console asynthosc_fw/samples/midi_piano
+ */
+#include "../midi_receive/asynthosc.overlay"
+#include "../midi_receive/usb_console.overlay"
